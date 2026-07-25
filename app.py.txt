@@ -1,0 +1,23 @@
+from diffusers import StableDiffusionPipeline
+import torch
+
+# Load Stable Diffusion model
+model_id = "dreamlike-art/dreamlike-diffusion-1.0"
+
+pipe = StableDiffusionPipeline.from_pretrained(
+    model_id,
+    torch_dtype=torch.float16
+)
+
+pipe = pipe.to("cuda")
+
+# Prompt
+prompt = "A dog catching a ball"
+
+# Generate image
+image = pipe(prompt).images[0]
+
+# Save image
+image.save("images/output.png")
+
+print("Image generated successfully!")

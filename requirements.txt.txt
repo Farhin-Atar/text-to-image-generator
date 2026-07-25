@@ -1,0 +1,9 @@
+torch
+diffusers
+transformers
+accelerate
+matplotlib
+opencv-python
+numpy
+pandas
+Pillow
